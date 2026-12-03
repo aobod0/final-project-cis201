@@ -1,52 +1,50 @@
-
-// التنقل بين صفحات الموقع
-
+// التنقل بين صفحات الموقع بأسلوب أساسي قريب من أساسيات الملف
 function showPage(pageId) {
-
     // إخفاء جميع الصفحات
-    const pages = document.querySelectorAll('.page');
+    var pages = document.querySelectorAll(".page");
+    var i;
 
-    pages.forEach(page => {
-        page.classList.remove('active-page');
-    });
+    for (i = 0; i < pages.length; i++) {
+        pages[i].className = pages[i].className.replace(" active-page", "");
+    }
 
     // إظهار الصفحة المطلوبة
-    const selectedPage = document.getElementById(pageId);
-
+    var selectedPage = document.getElementById(pageId);
     if (selectedPage) {
-        selectedPage.classList.add('active-page');
+        if (selectedPage.className.indexOf("active-page") === -1) {
+            selectedPage.className += " active-page";
+        }
     }
 
     // تحديث القائمة العلوية
-    const links = document.querySelectorAll('nav a');
+    var links = document.querySelectorAll("nav a");
+    var j;
 
-    links.forEach(link => {
-        link.classList.remove('active');
+    for (j = 0; j < links.length; j++) {
+        links[j].className = links[j].className.replace(" active", "");
 
-        if (link.dataset.page === pageId) {
-            link.classList.add('active');
+        if (links[j].getAttribute("data-page") === pageId) {
+            if (links[j].className.indexOf("active") === -1) {
+                links[j].className += " active";
+            }
         }
-    });
+    }
 
     // العودة إلى أعلى الصفحة
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
+    window.scrollTo(0, 0);
 }
 
 // ربط أزرار القائمة بالتنقل
-document.querySelectorAll('nav a').forEach(link => {
+var navLinks = document.querySelectorAll("nav a");
+var k;
 
-    link.addEventListener('click', function(event) {
+for (k = 0; k < navLinks.length; k++) {
+    navLinks[k].onclick = function(event) {
+        if (event && event.preventDefault) {
+            event.preventDefault();
+        }
 
-        event.preventDefault();
-
-        const pageId = this.dataset.page;
-
+        var pageId = this.getAttribute("data-page");
         showPage(pageId);
-
-    });
-
-});
-
+    };
+}
